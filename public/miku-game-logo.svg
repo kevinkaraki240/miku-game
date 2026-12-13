@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 116 602 224" width="602" height="224" role="img" aria-label="MikuGame Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#111923" />
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5DF2E6" />
+      <stop offset="55%" stop-color="#39C5BB" />
+      <stop offset="100%" stop-color="#1A8C85" />
+    </linearGradient>
+    <linearGradient id="magentaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF2E93" />
+      <stop offset="100%" stop-color="#C80064" />
+    </linearGradient>
+    <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bgGrad)" />
+
+  <g transform="translate(88, 128)">
+    <path d="M 48 56 C 20 62, 12 115, 10 156 C 9 178, 18 192, 32 198 C 26 184, 28 164, 34 146 C 40 128, 44 102, 50 78 Z" fill="url(#tealGrad)" />
+    <path d="M 46 66 C 28 82, 22 126, 20 164 C 24 146, 32 118, 42 84 Z" fill="#7FFAF0" opacity="0.55" />
+
+    <path d="M 148 56 C 176 62, 184 115, 186 156 C 187 178, 178 192, 164 198 C 170 184, 168 164, 162 146 C 156 128, 152 102, 146 78 Z" fill="url(#tealGrad)" />
+    <path d="M 150 66 C 168 82, 174 126, 176 164 C 172 146, 164 118, 154 84 Z" fill="#7FFAF0" opacity="0.55" />
+
+    <path d="M 52 72 A 48 48 0 0 1 144 72" fill="none" stroke="#39C5BB" stroke-width="6" stroke-linecap="round" />
+
+    <path d="M 50 42 L 62 36 L 60 58 L 46 64 Z" fill="url(#magentaGrad)" />
+    <path d="M 146 42 L 134 36 L 136 58 L 150 64 Z" fill="url(#magentaGrad)" />
+
+    <rect x="40" y="66" width="14" height="32" rx="7" fill="url(#magentaGrad)" />
+    <rect x="142" y="66" width="14" height="32" rx="7" fill="url(#magentaGrad)" />
+
+    <path d="M 54 78 C 54 44, 142 44, 142 78 C 142 96, 134 106, 126 112 L 116 94 L 106 114 L 98 92 L 84 114 L 74 96 L 64 110 C 58 102, 54 92, 54 78 Z" fill="url(#tealGrad)" />
+    <path d="M 70 58 C 86 48, 114 48, 128 60 C 114 54, 86 54, 70 58 Z" fill="#A6FFF8" opacity="0.65" />
+
+    <path d="M 56 108
+             C 66 102, 78 106, 98 106
+             C 118 106, 130 102, 140 108
+             C 152 115, 162 146, 158 168
+             C 155 182, 142 186, 132 174
+             L 120 158
+             C 114 152, 82 152, 76 158
+             L 64 174
+             C 54 186, 41 182, 38 168
+             C 34 146, 44 115, 56 108 Z"
+          fill="#0F1821" stroke="#39C5BB" stroke-width="4.5" stroke-linejoin="round" />
+
+    <rect x="82" y="111" width="32" height="5" rx="2.5" fill="#5DF2E6" />
+
+    <path d="M 46 146 C 44 158, 46 168, 52 173" fill="none" stroke="#E6007E" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 150 146 C 152 158, 150 168, 144 173" fill="none" stroke="#E6007E" stroke-width="3.5" stroke-linecap="round" />
+
+    <path d="M 62 122 H 68 V 128 H 74 V 134 H 68 V 140 H 62 V 134 H 56 V 128 H 62 Z" fill="#39C5BB" />
+
+    <rect x="85" y="126" width="8" height="3.5" rx="1.75" fill="#E6007E" />
+    <rect x="103" y="126" width="8" height="3.5" rx="1.75" fill="#E6007E" />
+
+    <circle cx="80" cy="144" r="7.5" fill="#39C5BB" />
+    <circle cx="80" cy="144" r="4" fill="#0F1821" />
+    <circle cx="116" cy="144" r="7.5" fill="#E6007E" />
+    <circle cx="116" cy="144" r="4" fill="#0F1821" />
+
+    <circle cx="132" cy="123" r="3.5" fill="#39C5BB" />
+    <circle cx="140" cy="131" r="3.5" fill="#E6007E" />
+    <circle cx="132" cy="139" r="3.5" fill="#E6007E" />
+    <circle cx="124" cy="131" r="3.5" fill="#39C5BB" />
+  </g>
+
+  <text x="304" y="246" font-family="'Orbitron', 'Rajdhani', 'Space Grotesk', 'Segoe UI', Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="1.5">
+    <tspan fill="#39C5BB" filter="url(#cyanGlow)">Miku</tspan><tspan fill="#FFFFFF">Game</tspan>
+  </text>
+</svg>
