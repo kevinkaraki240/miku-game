@@ -1,5 +1,7 @@
 # Miku Game
 
+![CI](https://github.com/kevinkaraki240/miku-game/actions/workflows/ci.yml/badge.svg)
+
 A game store web app (Steam, PS4, PS5) built as a personal learning project.
 **All payments, prices and game keys are simulated. No real money or keys are involved.**
 
