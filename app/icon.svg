@@ -1,50 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="MikuGame Favicon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="89 148 194 194" width="194" height="194" role="img" aria-label="MikuGame Logo">
   <defs>
-    <linearGradient id="favBgGrad" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0D1117" />
       <stop offset="100%" stop-color="#111923" />
     </linearGradient>
-    <linearGradient id="favTealGrad" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#5DF2E6" />
       <stop offset="55%" stop-color="#39C5BB" />
       <stop offset="100%" stop-color="#1A8C85" />
     </linearGradient>
-    <linearGradient id="favMagentaGrad" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="magentaGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FF2E93" />
       <stop offset="100%" stop-color="#C80064" />
     </linearGradient>
+    <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
   </defs>
+  <rect x="89" y="148" width="194" height="194" rx="36" fill="#0D1117" />
 
-  <!-- Rounded Square Badge -->
-  <rect width="256" height="256" rx="56" fill="url(#favBgGrad)" />
-  <rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#39C5BB" stroke-opacity="0.25" stroke-width="2" />
-
-  <!-- Centered Emblem: Miku Twin-Tails + Headphones + Game Controller -->
-  <g transform="translate(15.3, -6.5) scale(1.15)">
-    <!-- Left Twin-Tail -->
-    <path d="M 48 56 C 20 62, 12 115, 10 156 C 9 178, 18 192, 32 198 C 26 184, 28 164, 34 146 C 40 128, 44 102, 50 78 Z" fill="url(#favTealGrad)" />
+  <g transform="translate(88, 128)">
+    <path d="M 48 56 C 20 62, 12 115, 10 156 C 9 178, 18 192, 32 198 C 26 184, 28 164, 34 146 C 40 128, 44 102, 50 78 Z" fill="url(#tealGrad)" />
     <path d="M 46 66 C 28 82, 22 126, 20 164 C 24 146, 32 118, 42 84 Z" fill="#7FFAF0" opacity="0.55" />
 
-    <!-- Right Twin-Tail -->
-    <path d="M 148 56 C 176 62, 184 115, 186 156 C 187 178, 178 192, 164 198 C 170 184, 168 164, 162 146 C 156 128, 152 102, 146 78 Z" fill="url(#favTealGrad)" />
+    <path d="M 148 56 C 176 62, 184 115, 186 156 C 187 178, 178 192, 164 198 C 170 184, 168 164, 162 146 C 156 128, 152 102, 146 78 Z" fill="url(#tealGrad)" />
     <path d="M 150 66 C 168 82, 174 126, 176 164 C 172 146, 164 118, 154 84 Z" fill="#7FFAF0" opacity="0.55" />
 
-    <!-- Headband Arc -->
     <path d="M 52 72 A 48 48 0 0 1 144 72" fill="none" stroke="#39C5BB" stroke-width="6" stroke-linecap="round" />
 
-    <!-- Magenta Hair Clips / Headphone Mounts -->
-    <path d="M 50 42 L 62 36 L 60 58 L 46 64 Z" fill="url(#favMagentaGrad)" />
-    <path d="M 146 42 L 134 36 L 136 58 L 150 64 Z" fill="url(#favMagentaGrad)" />
+    <path d="M 50 42 L 62 36 L 60 58 L 46 64 Z" fill="url(#magentaGrad)" />
+    <path d="M 146 42 L 134 36 L 136 58 L 150 64 Z" fill="url(#magentaGrad)" />
 
-    <!-- Headphone Earcups -->
-    <rect x="40" y="66" width="14" height="32" rx="7" fill="url(#favMagentaGrad)" />
-    <rect x="142" y="66" width="14" height="32" rx="7" fill="url(#favMagentaGrad)" />
+    <rect x="40" y="66" width="14" height="32" rx="7" fill="url(#magentaGrad)" />
+    <rect x="142" y="66" width="14" height="32" rx="7" fill="url(#magentaGrad)" />
 
-    <!-- Hair Crown & Bangs -->
-    <path d="M 54 78 C 54 44, 142 44, 142 78 C 142 96, 134 106, 126 112 L 116 94 L 106 114 L 98 92 L 84 114 L 74 96 L 64 110 C 58 102, 54 92, 54 78 Z" fill="url(#favTealGrad)" />
+    <path d="M 54 78 C 54 44, 142 44, 142 78 C 142 96, 134 106, 126 112 L 116 94 L 106 114 L 98 92 L 84 114 L 74 96 L 64 110 C 58 102, 54 92, 54 78 Z" fill="url(#tealGrad)" />
     <path d="M 70 58 C 86 48, 114 48, 128 60 C 114 54, 86 54, 70 58 Z" fill="#A6FFF8" opacity="0.65" />
 
-    <!-- Game Controller Body -->
     <path d="M 56 108
              C 66 102, 78 106, 98 106
              C 118 106, 130 102, 140 108
@@ -57,30 +53,25 @@
              C 34 146, 44 115, 56 108 Z"
           fill="#0F1821" stroke="#39C5BB" stroke-width="4.5" stroke-linejoin="round" />
 
-    <!-- Controller Top Light Bar -->
     <rect x="82" y="111" width="32" height="5" rx="2.5" fill="#5DF2E6" />
 
-    <!-- Controller Grip Magenta Accents -->
     <path d="M 46 146 C 44 158, 46 168, 52 173" fill="none" stroke="#E6007E" stroke-width="3.5" stroke-linecap="round" />
     <path d="M 150 146 C 152 158, 150 168, 144 173" fill="none" stroke="#E6007E" stroke-width="3.5" stroke-linecap="round" />
 
-    <!-- D-Pad -->
     <path d="M 62 122 H 68 V 128 H 74 V 134 H 68 V 140 H 62 V 134 H 56 V 128 H 62 Z" fill="#39C5BB" />
 
-    <!-- Center Select / Start -->
     <rect x="85" y="126" width="8" height="3.5" rx="1.75" fill="#E6007E" />
     <rect x="103" y="126" width="8" height="3.5" rx="1.75" fill="#E6007E" />
 
-    <!-- Analog Sticks -->
     <circle cx="80" cy="144" r="7.5" fill="#39C5BB" />
     <circle cx="80" cy="144" r="4" fill="#0F1821" />
     <circle cx="116" cy="144" r="7.5" fill="#E6007E" />
     <circle cx="116" cy="144" r="4" fill="#0F1821" />
 
-    <!-- Action Buttons -->
     <circle cx="132" cy="123" r="3.5" fill="#39C5BB" />
     <circle cx="140" cy="131" r="3.5" fill="#E6007E" />
     <circle cx="132" cy="139" r="3.5" fill="#E6007E" />
     <circle cx="124" cy="131" r="3.5" fill="#39C5BB" />
   </g>
-</svg>
+
+  </svg>

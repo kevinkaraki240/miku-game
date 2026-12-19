@@ -31,10 +31,16 @@ export default function Filters({ genres }) {
   const router = useRouter();
   const pathname = usePathname();
   const sp = useSearchParams();
-  const [q, setQ] = useState(sp.get('q') ?? '');
+  const urlQ = sp.get('q') ?? '';
+  const [q, setQ] = useState(urlQ);
+  const [prevUrlQ, setPrevUrlQ] = useState(urlQ);
+  if (urlQ !== prevUrlQ) {
+    setPrevUrlQ(urlQ);
+    setQ(urlQ);
+  }
 
   // Giữ ô tìm kiếm đồng bộ khi URL đổi (ví dụ bấm Back)
-  useEffect(() => setQ(sp.get('q') ?? ''), [sp]);
+
 
   function update(changes) {
     const next = new URLSearchParams(sp.toString());

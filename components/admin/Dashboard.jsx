@@ -27,6 +27,8 @@ export default function Dashboard() {
   const [s, setS] = useState(null);
   const [error, setError] = useState('');
 
+  const [now] = useState(() => Date.now());
+
   useEffect(() => {
     fetch('/api/admin/stats')
       .then(async (r) => {
@@ -46,7 +48,7 @@ export default function Dashboard() {
 
   // 14 ngày gần nhất, tính theo giờ UTC để khớp với cách server nhóm doanh thu
   const days = Array.from({ length: 14 }, (_, i) => {
-    const day = new Date(Date.now() - (13 - i) * 86400000).toISOString().slice(0, 10);
+    const day = new Date(now - (13 - i) * 86400000).toISOString().slice(0, 10);
     return { day, value: s.revenueByDay[day] ?? 0 };
   });
   const max = Math.max(...days.map((d) => d.value), 1);

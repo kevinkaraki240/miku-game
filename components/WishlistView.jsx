@@ -36,7 +36,7 @@ export default function WishlistView() {
       {games.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-line py-20 text-center">
           <p className="text-lg font-bold">Chưa có game nào</p>
-          <p className="mt-1 text-sm text-muted">Bấm "♥ Yêu thích" ở trang chi tiết game để lưu lại.</p>
+          <p className="mt-1 text-sm text-muted">Bấm &quot;♥ Yêu thích&quot; ở trang chi tiết game để lưu lại.</p>
           <Link href="/games" className="mt-5 inline-block font-bold text-miku hover:underline">Đến cửa hàng →</Link>
         </div>
       ) : (

@@ -7,7 +7,9 @@ const pad = (n) => String(n).padStart(2, '0');
 export default function OrderTimer({ expiresAt, onExpire }) {
   const [left, setLeft] = useState(null);
   const cb = useRef(onExpire);
-  cb.current = onExpire;
+  useEffect(() => {
+    cb.current = onExpire;
+  });
 
   useEffect(() => {
     const end = new Date(expiresAt).getTime();

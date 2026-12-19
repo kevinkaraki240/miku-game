@@ -61,3 +61,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .wave-bar { animation: none; }
 }
+/* Logo: bản chữ sáng cho theme tối, bản chữ tối cho theme sáng */
+:root[data-theme='light'] .logo-dark { display: none; }
+:root:not([data-theme='light']) .logo-light { display: none; }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 116 602 224" width="602" height="224" role="img" aria-label="MikuGame Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 156 626 178" width="626" height="178" role="img" aria-label="MikuGame Logo">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0D1117" />
@@ -21,8 +21,6 @@
       </feMerge>
     </filter>
   </defs>
-
-  <rect width="800" height="450" fill="url(#bgGrad)" />
 
   <g transform="translate(88, 128)">
     <path d="M 48 56 C 20 62, 12 115, 10 156 C 9 178, 18 192, 32 198 C 26 184, 28 164, 34 146 C 40 128, 44 102, 50 78 Z" fill="url(#tealGrad)" />
@@ -75,7 +73,7 @@
     <circle cx="124" cy="131" r="3.5" fill="#39C5BB" />
   </g>
 
-  <text x="304" y="246" font-family="'Orbitron', 'Rajdhani', 'Space Grotesk', 'Segoe UI', Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="1.5">
+  <text x="304" y="246" textLength="400" lengthAdjust="spacingAndGlyphs" font-family="'Orbitron', 'Rajdhani', 'Space Grotesk', 'Segoe UI', Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="1.5">
     <tspan fill="#39C5BB" filter="url(#cyanGlow)">Miku</tspan><tspan fill="#FFFFFF">Game</tspan>
   </text>
 </svg>

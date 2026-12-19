@@ -146,7 +146,7 @@ export default function CheckoutView({ orderId }) {
           ))}
         </ul>
         <p className="mt-4 text-center text-xs text-muted">
-          Key giả lập, chỉ dùng để học. Bạn cũng xem lại được ở tài khoản, mục "Thư viện key".
+          Key giả lập, chỉ dùng để học. Bạn cũng xem lại được ở tài khoản, mục &quot;Thư viện key&quot;.
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <Link href="/account" className="rounded-full bg-miku px-6 py-2.5 font-bold text-bg hover:brightness-110">Thư viện key</Link>
@@ -215,7 +215,7 @@ export default function CheckoutView({ orderId }) {
                 <div className="flex justify-between"><dt className="text-muted">Nội dung</dt><dd className="font-bold">{qr.transferNote}</dd></div>
               </dl>
               <p className="mt-3 text-xs text-muted">
-                QR giả lập, không chuyển tiền thật. Sau khi bấm "Tôi đã chuyển khoản", quản trị viên sẽ kiểm tra và duyệt đơn.
+                QR giả lập, không chuyển tiền thật. Sau khi bấm &quot;Tôi đã chuyển khoản&quot;, quản trị viên sẽ kiểm tra và duyệt đơn.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
                 <button disabled={busy} onClick={confirmQr} className="rounded-full bg-miku px-6 py-2.5 font-bold text-bg hover:brightness-110 disabled:opacity-50">
