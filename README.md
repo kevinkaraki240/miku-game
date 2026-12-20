@@ -25,6 +25,9 @@ A game store web app (Steam, PS4, PS5) built as a personal learning project.
 **Admin dashboard**
 - Revenue, orders (approve, reject, refund), key inventory, prices and flash sales
 
+**Live updates**
+- Order status and the admin dashboard update in real time without reloading (Server-Sent Events)
+
 ## Tech stack
 
 | Area | Tools |
@@ -35,7 +38,7 @@ A game store web app (Steam, PS4, PS5) built as a personal learning project.
 | Auth | JWT (jose), bcryptjs, httpOnly cookies |
 | Validation | Zod |
 | Other | qrcode (transfer QR), RAWG API (game data) |
-| Testing | Vitest |
+| Testing and CI | Vitest, ESLint, GitHub Actions |
 | Hosting | Vercel |
 
 ## Real-time order updates
@@ -88,6 +91,7 @@ sequenceDiagram
 npm test
 npm run lint
 ```
+
 ## Project structure
 
 ```
@@ -138,6 +142,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 | `npm run dev` | Start the dev server |
 | `npm run build` / `npm start` | Production build and server |
 | `npm test` | Run the unit tests |
+| `npm run lint` | Run ESLint |
 | `npm run seed` | Fill the database with sample data |
 | `npm run import:rawg` | Import games from the RAWG API |
 | `npm run create:admin` | Create an admin account |
