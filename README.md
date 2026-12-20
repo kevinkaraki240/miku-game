@@ -25,6 +25,9 @@ A game store web app (Steam, PS4, PS5) built as a personal learning project.
 **Admin dashboard**
 - Revenue, orders (approve, reject, refund), key inventory, prices and flash sales
 
+**Live updates**
+- Order status and the admin dashboard update in real time without reloading (Server-Sent Events)
+
 ## Tech stack
 
 | Area | Tools |
@@ -35,8 +38,59 @@ A game store web app (Steam, PS4, PS5) built as a personal learning project.
 | Auth | JWT (jose), bcryptjs, httpOnly cookies |
 | Validation | Zod |
 | Other | qrcode (transfer QR), RAWG API (game data) |
-| Testing | Vitest |
+| Testing and CI | Vitest, ESLint, GitHub Actions |
 | Hosting | Vercel |
+
+## Real-time order updates
+
+Order status changes appear without reloading the page: a customer on the checkout page sees the order flip to *Paid* as soon as an admin approves it, and the admin orders list and dashboard refresh when a new order arrives.
+
+```mermaid
+sequenceDiagram
+  participant B as Browser (EventSource)
+  participant S as Stream route
+  participant D as Postgres
+  B->>S: open stream (auth cookie)
+  loop every 2s, up to 25s
+    S->>D: read order status / counts
+    D-->>S: current value
+    S-->>B: event init / change (only when the value changed)
+  end
+  S-->>B: event bye (connection closes)
+  B->>S: EventSource reconnects automatically
+```
+
+- `GET /api/orders/[id]/stream`: owner or admin only (404 otherwise, so other people's order IDs are not revealed).
+- `GET /api/admin/orders/stream`: admin only.
+- The stream only signals *that* something changed; the client then calls the existing JSON API, so no API shape changed. Code: `lib/sse.js`, `lib/useEventStream.js`.
+
+**Why SSE with a short DB check instead of WebSockets?** Vercel runs short-lived serverless functions that don't share memory, so WebSockets and an in-memory event bus are not an option, and Postgres `LISTEN/NOTIFY` doesn't fit pooled serverless connections. The trade-off is about 2 s of latency and one small query every 2 s per open stream. To scale further, only the `read` function passed to `changeStream` would be swapped for a pub/sub subscription (e.g. Redis); the hook and components stay the same.
+
+## Key design decisions
+
+- **No overselling of keys.** Checkout runs in one database transaction: it picks available keys and marks them `RESERVED` with an update guarded by `status: 'AVAILABLE'`. If another buyer took a key in between, the update count doesn't match and the order fails with 409 instead of selling the same key twice.
+- **Time-limited holds.** Pending orders expire after a configurable TTL and their keys return to stock (expired orders are swept when new orders are created). Orders waiting for admin approval don't expire.
+- **Money in whole VND.** Amounts are stored as integers (`*Vnd` columns), so there is no floating-point rounding.
+- **Payments are simulated.** There is a mock gateway and a bank-transfer QR flow with manual admin approval; no real money moves.
+
+## Security
+
+- Passwords are hashed with bcrypt. Sessions are signed JWTs (`jose`) in `httpOnly`, `sameSite=lax` cookies (`secure` in production).
+- Roles are checked on the server (`requireAdmin`); admin API routes return 403 to normal users.
+- Request bodies are validated with Zod.
+- `safeNext` blocks open redirects after login (`//evil.com`, absolute URLs, backslashes).
+- Sensitive endpoints can use a rate limiter (`lib/rateLimit.js`). It is in-memory, so on serverless it is per instance and best-effort; strict limits would need a shared store such as Redis.
+- No secrets in the repository: `.env` is git-ignored and `.env.example` contains placeholders only.
+
+## Testing and CI
+
+- 49 unit tests with Vitest, covering pricing and coupons, order creation and key reservation (including the race-condition and not-enough-keys paths), stale-order expiry, the rate limiter, `safeNext`, and the SSE stream. Prisma is mocked, so the suite runs in under a second and needs no database.
+- GitHub Actions runs `prisma validate`, ESLint and the tests on every push and pull request. Changes land through pull requests.
+
+```bash
+npm test
+npm run lint
+```
 
 ## Project structure
 
@@ -88,6 +142,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 | `npm run dev` | Start the dev server |
 | `npm run build` / `npm start` | Production build and server |
 | `npm test` | Run the unit tests |
+| `npm run lint` | Run ESLint |
 | `npm run seed` | Fill the database with sample data |
 | `npm run import:rawg` | Import games from the RAWG API |
 | `npm run create:admin` | Create an admin account |
