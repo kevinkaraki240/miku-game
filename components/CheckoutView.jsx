@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import PlatformBadge from './PlatformBadge';
 import OrderTimer from './OrderTimer';
+import { useEventStream } from '@/lib/useEventStream';
 import { formatVnd } from '@/lib/format';
 
 const METHOD_UI = {
@@ -60,11 +61,9 @@ export default function CheckoutView({ orderId }) {
   }, [load, loadMe]);
 
   // Đang chờ admin duyệt: tự tải lại đơn mỗi 5 giây để hiện key ngay khi được duyệt
-  useEffect(() => {
-    if (order?.status !== 'AWAITING_CONFIRM') return;
-    const id = setInterval(load, 5000);
-    return () => clearInterval(id);
-  }, [order?.status, load]);
+  // Cập nhật thời gian thực: nghe trạng thái đơn qua SSE khi đơn chưa ở trạng thái cuối
+  const live = order && ['PENDING', 'AWAITING_CONFIRM'].includes(order.status);
+  useEventStream(live ? `/api/orders/${orderId}/stream` : null, () => load());
 
   async function pay() {
     setBusy(true);

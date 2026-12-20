@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { formatVnd } from '@/lib/format';
+import { useEventStream } from '@/lib/useEventStream';
 
 const STATUS = {
   PENDING: { label: 'Chờ thanh toán', cls: 'bg-amber-500/20 text-amber-300' },
@@ -40,6 +41,9 @@ export default function OrdersAdmin() {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Tự tải lại khi có đơn mới hoặc đơn đổi trạng thái (SSE)
+  useEventStream('/api/admin/orders/stream', () => load());
 
   async function refund(order) {
     if (!window.confirm(`Hoàn ${formatVnd(order.totalVnd)} vào ví cho ${order.user.email} và thu hồi key của đơn #${order.id}?`)) return;
