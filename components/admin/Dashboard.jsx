@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { formatVnd } from '@/lib/format';
+import { useEventStream } from '@/lib/useEventStream';
 
 const STATUS_LABEL = {
   PENDING: 'Chờ thanh toán',
@@ -27,17 +28,26 @@ export default function Dashboard() {
   const [s, setS] = useState(null);
   const [error, setError] = useState('');
 
-  const [now] = useState(() => Date.now());
+  const [now, setNow] = useState(() => Date.now());
 
-  useEffect(() => {
-    fetch('/api/admin/stats')
+  const load = useCallback(() => {
+    return fetch('/api/admin/stats')
       .then(async (r) => {
         const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.error ?? 'Không tải được số liệu');
         setS(d);
+        setNow(Date.now());
+        setError('');
       })
       .catch((e) => setError(e.message));
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  // Tự cập nhật khi có đơn mới hoặc đơn đổi trạng thái (SSE)
+  useEventStream('/api/admin/orders/stream', () => load());
 
   if (error) return <p className="text-pink">{error}</p>;
   if (!s) return <div className="h-64 animate-pulse rounded-2xl border border-line bg-panel/60" />;
