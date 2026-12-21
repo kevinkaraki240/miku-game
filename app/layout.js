@@ -2,7 +2,7 @@ import { Be_Vietnam_Pro } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { BRAND } from '@/lib/config';
+import { BRAND, SITE_URL } from '@/lib/config';
 
 const font = Be_Vietnam_Pro({
   subsets: ['latin', 'vietnamese'],
@@ -11,8 +11,10 @@ const font = Be_Vietnam_Pro({
 });
 
 export const metadata = {
-  title: { default: BRAND.name, template: `%s | ${BRAND.name}` },
-  description: BRAND.tagline,
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${BRAND.name} | ${BRAND.tagline}`, template: `%s | ${BRAND.name}` },
+  description: `${BRAND.tagline}. Dự án học tập: thanh toán và key game đều là giả lập.`,
+  openGraph: { siteName: BRAND.name, locale: 'vi_VN', type: 'website' },
 };
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;
