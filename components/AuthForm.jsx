@@ -1,17 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { safeNext } from '@/lib/safeNext';
 
 const inputCls =
   'w-full rounded-xl border border-line bg-bg px-4 py-2.5 text-sm outline-none transition focus:border-miku';
 
-export default function AuthForm({ mode }) {
+export default function AuthForm({ mode, next = '/' }) {
   const router = useRouter();
-  const sp = useSearchParams();
-  const next = safeNext(sp.get('next'));
   const isLogin = mode === 'login';
 
   const [form, setForm] = useState({ email: '', name: '', password: '' });

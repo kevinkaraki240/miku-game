@@ -2,6 +2,7 @@ import GameSection from '@/components/GameSection';
 import Hero from '@/components/Hero';
 import Countdown from '@/components/Countdown';
 import { getHomeData } from '@/lib/home';
+import { BRAND } from '@/lib/config';
 
 // Dữ liệu và giờ khuyến mãi thay đổi liên tục, nên luôn lấy mới khi có người vào
 export const dynamic = 'force-dynamic';
@@ -18,6 +19,7 @@ export default async function Home() {
 
   return (
     <>
+      <h1 className="sr-only">{BRAND.name} | {BRAND.tagline}</h1>
       <Hero items={data.topRated.slice(0, 5)} />
 
       <GameSection
