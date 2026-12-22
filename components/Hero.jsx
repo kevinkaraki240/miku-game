@@ -54,14 +54,14 @@ export default function Hero({ items }) {
               >
                 Nổi bật · {g.genres.slice(0, 2).join(' · ')}
               </motion.p>
-              <motion.h1
+              <motion.h2
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.25 }}
                 className="text-4xl font-extrabold leading-tight text-glow sm:text-6xl"
               >
                 {g.title}
-              </motion.h1>
+              </motion.h2>
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
