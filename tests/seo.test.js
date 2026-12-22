@@ -37,6 +37,7 @@ describe('sitemap', () => {
         `${SITE_URL}/games`,
         `${SITE_URL}/games/elden-ring`,
         `${SITE_URL}/games/pixel-run`,
+        `${SITE_URL}/chinh-sach-rieng-tu`,
       ]),
     );
   });
@@ -45,7 +46,9 @@ describe('sitemap', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     mocks.findMany.mockRejectedValue(new Error('db down'));
     const urls = (await sitemap()).map((e) => e.url);
-    expect(urls).toEqual([`${SITE_URL}/`, `${SITE_URL}/games`]);
+    expect(urls).toEqual(
+      ['/', '/games', '/lien-he', '/chinh-sach-rieng-tu', '/dieu-khoan', '/hoan-tien'].map((p) => `${SITE_URL}${p}`),
+    );
     spy.mockRestore();
   });
 });
