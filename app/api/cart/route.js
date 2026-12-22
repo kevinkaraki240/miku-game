@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db';
 import { handle, ok, body, HttpError } from '@/lib/http';
 import { requireUser } from '@/lib/auth';
 import { cartSummary } from '@/lib/cart';
+import { isUnreleased } from '@/lib/release';
 
 // GET /api/cart?coupon=MIKU10  -> xem giỏ, nếu có coupon thì kiểm tra luôn mã
 export const GET = handle(async (request) => {
@@ -23,9 +24,14 @@ export const POST = handle(async (request) => {
 
   const edition = await prisma.edition.findUnique({
     where: { id: editionId },
-    include: { _count: { select: { keys: { where: { status: 'AVAILABLE' } } } } },
+    include: {
+      game: { select: { title: true, releaseDate: true } },
+      _count: { select: { keys: { where: { status: 'AVAILABLE' } } } },
+    },
   });
   if (!edition) throw new HttpError(404, 'Không tìm thấy phiên bản game');
+  // Game chưa phát hành chỉ xem được: giao diện đã vô hiệu nút mua, API cũng phải từ chối
+  if (isUnreleased(edition.game)) throw new HttpError(400, `${edition.game.title} chưa phát hành`);
   if (edition._count.keys < quantity) throw new HttpError(409, 'Kho không đủ key');
 
   await prisma.cartItem.upsert({

@@ -12,7 +12,6 @@
     "remove:samples": "node --env-file=.env scripts/remove-samples.js",
     "postinstall": "prisma generate",
     "create:admin": "node --env-file=.env scripts/create-admin.js",
-    "make:upcoming": "node --env-file=.env scripts/make-upcoming.js",
     "lint": "eslint"
   },
   "prisma": {
