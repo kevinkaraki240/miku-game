@@ -5,7 +5,7 @@ import { BRAND } from '@/lib/config';
 export default function Footer() {
   return (
     <footer className="mt-20 border-t border-line bg-panel/60">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-4">
         <div>
           <Logo name={BRAND.name} />
           <p className="mt-3 max-w-xs text-sm text-muted">{BRAND.tagline}</p>
@@ -21,6 +21,15 @@ export default function Footer() {
           </ul>
         </div>
 
+        <div>
+          <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-miku">Hỗ trợ</h3>
+          <ul className="space-y-2 text-sm text-muted">
+            <li><Link href="/lien-he" className="hover:text-miku">Liên hệ</Link></li>
+            <li><Link href="/chinh-sach-rieng-tu" className="hover:text-miku">Chính sách riêng tư</Link></li>
+            <li><Link href="/dieu-khoan" className="hover:text-miku">Điều khoản sử dụng</Link></li>
+            <li><Link href="/hoan-tien" className="hover:text-miku">Chính sách hoàn tiền</Link></li>
+          </ul>
+        </div>
         <div>
           <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-miku">Lưu ý</h3>
           <p className="text-sm text-muted">

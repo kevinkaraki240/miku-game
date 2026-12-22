@@ -8,6 +8,12 @@ export default async function sitemap() {
   const pages = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: 'daily', priority: 1 },
     { url: `${SITE_URL}/games`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    ...['lien-he', 'chinh-sach-rieng-tu', 'dieu-khoan', 'hoan-tien'].map((p) => ({
+      url: `${SITE_URL}/${p}`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    })),
   ];
 
   let games = [];
