@@ -160,7 +160,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 Game data comes from [RAWG](https://rawg.io). Steam and PlayStation names and marks belong to their owners.
 This project is not affiliated with Valve, Sony or Crypton.
 
-The Flash Sale section on the home page is driven by data, not code: it shows games whose discount has not expired, so it hides itself after 7 days until `node scripts/set-flash-sale.js --apply` is run again.
+The Flash Sale section on the home page is driven by data, not code: it shows games whose discount has not expired, so it hides itself after 7 days until `node scripts/set-flash-sale.js --apply` is run again. In production the home page data is cached in memory for 60 seconds, so a change can take up to a minute to show up.
 
 ## Tóm tắt tiếng Việt
 
