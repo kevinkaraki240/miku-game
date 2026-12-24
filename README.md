@@ -95,6 +95,12 @@ npm test
 npm run lint
 ```
 
+## Performance
+
+- Serverless functions run in the same region as the database: `vercel.json` pins `sin1` and the Neon database is in Singapore. Measured with `curl` from Vietnam, this took the home page from about 2.2 s to about 0.3 to 0.6 s, and `/api/games` from about 4.4 s to about 0.2 to 0.6 s.
+- Server response time of the dynamic pages is about 110 to 125 ms at the median (time to first byte after the TLS handshake), against about 40 ms for a static file.
+- The home page data and the genre list are cached in memory for 60 s and 10 min (`lib/memo.js`, production only). The cache is per serverless instance, so it mainly reduces database load rather than latency.
+
 ## Project structure
 
 ```
