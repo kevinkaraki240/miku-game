@@ -77,6 +77,9 @@ sequenceDiagram
 
 - Passwords are hashed with bcrypt. Sessions are signed JWTs (`jose`) in `httpOnly`, `sameSite=lax` cookies (`secure` in production).
 - Roles are checked on the server (`requireAdmin`); admin API routes return 403 to normal users.
+- Private pages (`/cart`, `/account`, `/wishlist`, `/checkout/*`, `/admin`) redirect guests to `/login` on the server (`lib/guard.js`), and `/admin` also redirects non-admin users. These routes are marked `noindex`. The API routes stay the source of truth for authorization.
+- Security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) are set in `next.config.mjs`.
+- Games with a future release date cannot be added to a cart or ordered: the cart API rejects them and checkout checks again.
 - Request bodies are validated with Zod.
 - `safeNext` blocks open redirects after login (`//evil.com`, absolute URLs, backslashes).
 - Sensitive endpoints can use a rate limiter (`lib/rateLimit.js`). It is in-memory, so on serverless it is per instance and best-effort; strict limits would need a shared store such as Redis.
@@ -84,7 +87,7 @@ sequenceDiagram
 
 ## Testing and CI
 
-- 49 unit tests with Vitest, covering pricing and coupons, order creation and key reservation (including the race-condition and not-enough-keys paths), stale-order expiry, the rate limiter, `safeNext`, and the SSE stream. Prisma is mocked, so the suite runs in under a second and needs no database.
+- 66 unit tests with Vitest, covering pricing and coupons, order creation and key reservation (including the race-condition and not-enough-keys paths), stale-order expiry, the rate limiter, `safeNext`, the SSE stream, the server-side route guard, the unreleased-game rule, and the SEO routes (robots, sitemap, security headers). Prisma is mocked, so the suite runs in under a second and needs no database.
 - GitHub Actions runs `prisma validate`, ESLint and the tests on every push and pull request. Changes land through pull requests.
 
 ```bash
@@ -99,7 +102,7 @@ app/          Pages and API route handlers (app/api/...)
 components/   UI components (components/admin for the dashboard)
 lib/          Business logic: pricing, orders, payments, cart, auth
 prisma/       Schema, migrations, seed
-scripts/      Maintenance scripts (create admin, import games from RAWG)
+scripts/      Maintenance scripts (create admin, import games from RAWG, flash sale, cleanup)
 tests/        Unit tests
 ```
 
@@ -118,6 +121,8 @@ npm run dev
 ```
 
 Open http://localhost:3000.
+
+> **Note:** `npm run seed` creates sample games (developer "Studio Mẫu") with random release dates. Run it on an empty development database only, never on one that holds real data. To remove those samples later: `node scripts/remove-samples.js`.
 
 ### Environment variables
 
@@ -146,13 +151,20 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 | `npm run seed` | Fill the database with sample data |
 | `npm run import:rawg` | Import games from the RAWG API |
 | `npm run create:admin` | Create an admin account |
+| `node scripts/set-flash-sale.js` | Preview a 7-day flash sale on the 8 top-rated games. Add `--apply` to save it or `--clear` to remove all discounts |
+| `node scripts/import-upcoming.js` | Preview real upcoming games from RAWG. Add `--apply` to import up to 4 |
+| `node scripts/remove-samples.js` | Delete sample games (developer "Studio Mẫu") that are not part of any order |
 
 ## Notes
 
 Game data comes from [RAWG](https://rawg.io). Steam and PlayStation names and marks belong to their owners.
 This project is not affiliated with Valve, Sony or Crypton.
 
+The Flash Sale section on the home page is driven by data, not code: it shows games whose discount has not expired, so it hides itself after 7 days until `node scripts/set-flash-sale.js --apply` is run again.
+
 ## Tóm tắt tiếng Việt
 
 Miku Game là sàn thương mại điện tử game (Steam, PS4, PS5) làm để học tập. Mọi giao dịch, giá bán và key game đều là giả lập.
 Công nghệ: Next.js, React, Tailwind CSS, Prisma, PostgreSQL (Neon), Zod, Vitest. Cách chạy trên máy nằm ở mục "Getting started".
+
+Lưu ý: `npm run seed` chỉ nên chạy trên database trống dùng để thử, vì nó tạo game mẫu. Mục Flash Sale ở trang chủ là dữ liệu và tự hết hạn sau 7 ngày.
