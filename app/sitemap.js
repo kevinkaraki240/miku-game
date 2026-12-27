@@ -18,7 +18,7 @@ export default async function sitemap() {
 
   let games = [];
   try {
-    games = await prisma.game.findMany({ select: { slug: true } });
+    games = await prisma.game.findMany({ where: { hidden: false }, select: { slug: true } });
   } catch (e) {
     // Không để lỗi database làm hỏng cả sitemap: vẫn trả các trang tĩnh
     console.error('sitemap: không tải được danh sách game', e);
