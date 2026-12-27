@@ -5,7 +5,7 @@ import { BRAND } from '@/lib/config';
 export default function Footer() {
   return (
     <footer className="mt-20 border-t border-line bg-panel/60">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-3">
         <div>
           <Logo name={BRAND.name} />
           <p className="mt-3 max-w-xs text-sm text-muted">{BRAND.tagline}</p>
@@ -30,13 +30,6 @@ export default function Footer() {
             <li><Link href="/hoan-tien" className="hover:text-miku">Chính sách hoàn tiền</Link></li>
           </ul>
         </div>
-        <div>
-          <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-miku">Lưu ý</h3>
-          <p className="text-sm text-muted">
-            {BRAND.name} là dự án học tập cá nhân. Thanh toán, giá bán và key game đều là giả lập,
-            không có giao dịch thật.
-          </p>
-        </div>
       </div>
 
       <div className="border-t border-line py-4 text-center text-xs text-muted">
@@ -45,7 +38,9 @@ export default function Footer() {
           RAWG
         </a>
         . Tên và nhãn Steam, PlayStation thuộc về chủ sở hữu tương ứng.
-      </div>
+        <p className="mt-1">
+          {BRAND.name} là dự án học tập: thanh toán và key game là giả lập.
+        </p>      </div>
     </footer>
   );
 }
