@@ -87,7 +87,7 @@ sequenceDiagram
 
 ## Testing and CI
 
-- 91 unit tests with Vitest, covering pricing and coupons, order creation and key reservation (including the race-condition and not-enough-keys paths), stale-order expiry, the rate limiter, `safeNext`, the SSE stream, the server-side route guard, the unreleased-game rule, the memo cache, the admin approve/reject/refund flows (state checks, key status changes, points and wallet), and the SEO routes (robots, sitemap, security headers). Prisma is mocked, so the suite runs in under a second and needs no database.
+- 101 unit tests with Vitest, covering pricing and coupons, order creation and key reservation (including the race-condition and not-enough-keys paths), stale-order expiry, the rate limiter, `safeNext`, the SSE stream, the server-side route guard, the unreleased-game rule, the memo cache, the admin approve/reject/refund flows (state checks, key status changes, points and wallet), the hidden-game rules (excluded from lists, search, sitemap and checkout), and the SEO routes (robots, sitemap, security headers). Prisma is mocked, so the suite runs in under a second and needs no database.
 - GitHub Actions runs `prisma validate`, ESLint and the tests on every push and pull request. Changes land through pull requests.
 
 ```bash
@@ -160,6 +160,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 | `node scripts/set-flash-sale.js` | Preview a 7-day flash sale on the 8 top-rated games. Add `--apply` to save it or `--clear` to remove all discounts |
 | `node scripts/import-upcoming.js` | Preview real upcoming games from RAWG. Add `--apply` to import up to 4 |
 | `node scripts/remove-samples.js` | Delete sample games (developer "Studio Mẫu") that are not part of any order |
+| `node scripts/hide-game.js <id-or-slug> [--apply] [--show]` | Hide (or un-hide) a game without deleting it, so old orders stay intact; dry run unless `--apply` |
 
 ## Notes
 
