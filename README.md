@@ -87,7 +87,7 @@ sequenceDiagram
 
 ## Testing and CI
 
-- 66 unit tests with Vitest, covering pricing and coupons, order creation and key reservation (including the race-condition and not-enough-keys paths), stale-order expiry, the rate limiter, `safeNext`, the SSE stream, the server-side route guard, the unreleased-game rule, and the SEO routes (robots, sitemap, security headers). Prisma is mocked, so the suite runs in under a second and needs no database.
+- 91 unit tests with Vitest, covering pricing and coupons, order creation and key reservation (including the race-condition and not-enough-keys paths), stale-order expiry, the rate limiter, `safeNext`, the SSE stream, the server-side route guard, the unreleased-game rule, the memo cache, the admin approve/reject/refund flows (state checks, key status changes, points and wallet), and the SEO routes (robots, sitemap, security headers). Prisma is mocked, so the suite runs in under a second and needs no database.
 - GitHub Actions runs `prisma validate`, ESLint and the tests on every push and pull request. Changes land through pull requests.
 
 ```bash
