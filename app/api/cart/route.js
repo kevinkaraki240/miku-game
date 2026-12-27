@@ -25,11 +25,11 @@ export const POST = handle(async (request) => {
   const edition = await prisma.edition.findUnique({
     where: { id: editionId },
     include: {
-      game: { select: { title: true, releaseDate: true } },
+      game: { select: { title: true, releaseDate: true, hidden: true } },
       _count: { select: { keys: { where: { status: 'AVAILABLE' } } } },
     },
   });
-  if (!edition) throw new HttpError(404, 'Không tìm thấy phiên bản game');
+  if (!edition || edition.game.hidden) throw new HttpError(404, 'Không tìm thấy phiên bản game');
   // Game chưa phát hành chỉ xem được: giao diện đã vô hiệu nút mua, API cũng phải từ chối
   if (isUnreleased(edition.game)) throw new HttpError(400, `${edition.game.title} chưa phát hành`);
   if (edition._count.keys < quantity) throw new HttpError(409, 'Kho không đủ key');

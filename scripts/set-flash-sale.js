@@ -26,7 +26,7 @@ async function main() {
   }
 
   const candidates = await prisma.game.findMany({
-    where: { OR: [{ releaseDate: null }, { releaseDate: { lte: now } }], editions: { some: { priceVnd: { gt: 0 } } } },
+    where: { hidden: false, OR: [{ releaseDate: null }, { releaseDate: { lte: now } }], editions: { some: { priceVnd: { gt: 0 } } } },
     orderBy: [{ rating: 'desc' }, { id: 'asc' }],
     take: 60,
     include: { editions: { orderBy: { platform: 'asc' } } },

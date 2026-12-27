@@ -36,6 +36,7 @@ model Game {
   releaseDate   DateTime?
   rating        Float          @default(0)
   createdAt     DateTime       @default(now())
+  hidden        Boolean        @default(false)
   editions      Edition[]
   wishlisted    WishlistItem[]
 }
