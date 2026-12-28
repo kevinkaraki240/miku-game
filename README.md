@@ -95,7 +95,7 @@ sequenceDiagram
 
 ## Testing and CI
 
-- 101 unit tests with Vitest, covering pricing and coupons, order creation and key reservation (including the race-condition and not-enough-keys paths), stale-order expiry, the rate limiter, `safeNext`, the SSE stream, the server-side route guard, the unreleased-game rule, the memo cache, the admin approve/reject/refund flows (state checks, key status changes, points and wallet), the hidden-game rules (excluded from lists, search, sitemap and checkout), and the SEO routes (robots, sitemap, security headers). Prisma is mocked, so the suite runs in under a second and needs no database.
+- 114 unit tests with Vitest, covering pricing and coupons, order creation and key reservation (including the race-condition and not-enough-keys paths), stale-order expiry, the rate limiter, `safeNext`, the SSE stream, the server-side route guard, the unreleased-game rule, the memo cache, the admin approve/reject/refund flows (state checks, key status changes, points and wallet), the hidden-game rules (excluded from lists, search, sitemap and checkout), the daily maintenance job (flash sale renewal, cron authorization), and the SEO routes (robots, sitemap, security headers). Prisma is mocked, so the suite runs in under a second and needs no database.
 - GitHub Actions runs `prisma validate`, ESLint and the tests on every push and pull request. Changes land through pull requests.
 
 ```bash
@@ -144,6 +144,7 @@ Open http://localhost:3000.
 |---|---|
 | `DATABASE_URL` | PostgreSQL connection string (pooled) |
 | `DATABASE_URL_UNPOOLED` | Direct connection string, used by Prisma migrations |
+| `CRON_SECRET` | Protects `/api/cron/maintenance`. Vercel Cron sends it as a bearer token; without it the route always answers 401 |
 | `JWT_SECRET` | Long random string used to sign login tokens |
 | `WEBHOOK_SECRET` | Secret used to verify calls from the simulated payment gateway |
 | `RAWG_API_KEY` | API key from https://rawg.io/apidocs |
