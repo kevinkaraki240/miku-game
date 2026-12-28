@@ -7,6 +7,14 @@ A game store web app (Steam, PS4, PS5) built as a personal learning project.
 
 **Live demo:** https://miku-game-seven.vercel.app
 
+<p align="center">
+  <img src="docs/home.jpg" alt="Home page with hero banner, flash sale and upcoming games" width="49%">
+  <img src="docs/game.jpg" alt="Game detail page with editions, price and buy panel" width="49%">
+</p>
+<p align="center">
+  <img src="docs/admin.png" alt="Admin dashboard with revenue, orders and best sellers" width="98%">
+</p>
+
 ## Features
 
 **Storefront**
